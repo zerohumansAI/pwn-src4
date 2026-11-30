@@ -1,0 +1,15 @@
+pull_request_rules:
+  - name: autoqueue
+    conditions:
+      - base = main
+    actions:
+      queue:
+        name: default
+queue_rules:
+  - name: default
+    queue_conditions:
+      - base = main
+    merge_conditions: []
+    batch_size: 2
+    batch_max_wait_time: 5 s
+    merge_method: merge
